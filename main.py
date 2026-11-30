@@ -21,6 +21,18 @@ app = FastAPI(
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
+@app.get("/site-logo.webp", include_in_schema=False)
+async def get_site_logo():
+    return FileResponse(
+        os.path.join(BASE_DIR, "static", "images", "site-logo.webp")
+    )
+
+@app.get("/banner.png", include_in_schema=False)
+async def get_banner():
+    return FileResponse(
+        os.path.join(BASE_DIR, "static", "images", "banner.png")
+    )
+
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
 SITE_URL = os.getenv("SITE_URL", "https://piccompressor.ir")
