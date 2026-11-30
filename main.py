@@ -5,7 +5,7 @@ import base64
 from typing import List, Optional
 from fastapi import FastAPI, Request, File, UploadFile, Form, HTTPException, status
 from fastapi.responses import HTMLResponse, Response, JSONResponse, StreamingResponse, RedirectResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse, Response, JSONResponse, StreamingResponse, RedirectResponse, FileResponse
 from fastapi.templating import Jinja2Templates
 from optimizer import smart_compress, get_image_info, create_zip_archive, convert_images_to_pdf, apply_watermark
 from pillow_heif import register_heif_opener
