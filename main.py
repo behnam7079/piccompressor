@@ -4,6 +4,7 @@ import json
 import base64
 from typing import List, Optional
 from fastapi import FastAPI, Request, File, UploadFile, Form, HTTPException, status
+from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, Response, JSONResponse, StreamingResponse, RedirectResponse, FileResponse
 from fastapi.templating import Jinja2Templates
 from optimizer import smart_compress, get_image_info, create_zip_archive, convert_images_to_pdf, apply_watermark
@@ -22,15 +23,18 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 @app.get("/site-logo.webp", include_in_schema=False)
 async def get_site_logo():
-    return FileResponse(
-        os.path.join(BASE_DIR, "static", "images", "site-logo.webp")
-    )
+    file_path = os.path.join(BASE_DIR, "static", "images", "site-logo.webp")
+    if not os.path.isfile(file_path):
+        raise HTTPException(status_code=404, detail="Logo not found")
+    return FileResponse(file_path, media_type="image/webp")
 
 @app.get("/banner.png", include_in_schema=False)
 async def get_banner():
-    return FileResponse(
-        os.path.join(BASE_DIR, "static", "images", "banner.png")
-    )
+    file_path = os.path.join(BASE_DIR, "static", "images", "banner.png")
+    if not os.path.isfile(file_path):
+        raise HTTPException(status_code=404, detail="Banner not found")
+    return FileResponse(file_path, media_type="image/png")
+
 
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
