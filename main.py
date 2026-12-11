@@ -34,6 +34,13 @@ async def get_banner():
     if not os.path.isfile(file_path):
         raise HTTPException(status_code=404, detail="Banner not found")
     return FileResponse(file_path, media_type="image/png")
+@app.get("/static/images/logo-p.png", include_in_schema=False)
+@app.get("/logo-p.png", include_in_schema=False)
+async def get_main_logo():
+    file_path = os.path.join(BASE_DIR, "static", "images", "logo-p.png")
+    if not os.path.isfile(file_path):
+        raise HTTPException(status_code=404, detail="Logo not found")
+    return FileResponse(file_path, media_type="image/png")
 
 
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
